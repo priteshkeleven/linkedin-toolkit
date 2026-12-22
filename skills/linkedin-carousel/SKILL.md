@@ -9,15 +9,33 @@ Document posts hold attention longer than any other LinkedIn format, because eac
 
 Adapted from Jake Schincariol's `li-carousel` (linkedin-agent-skill, MIT).
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- `../../references/precedence.md`: which rule wins when two disagree.
+- The author's Voice Profile and Story Bank: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first: the lookup
+  starts in the current folder) and read the `(read)` paths it prints. Outside a
+  Claude Code plugin use `python3 <bundle root>/scripts/memory.py where`. They
+  live outside the bundle so an update cannot wipe them: `../../references/memory.md`.
+
+
 ## When to use it instead of a text post
 
 Use a carousel when the idea has **sequence**: steps, a countdown, a before/after progression, a framework with parts. Use a text post when the idea is one claim. Splitting one claim across eight slides is the most common way carousels fail; if that is what the user has, say so and hand them to `linkedin-post-writer`.
 
 ## Before you write
 
-**Voice profile.** If `../../references/voice-profile.md` has `filled: yes`, load it and match the user's voice, handle and brand colour. If it is not filled, mention once that `linkedin-humanizer --mode profile` can learn their voice from a few posts, then use the generic voice rules.
+**Voice profile.** If the author has a filled Voice Profile (see *Before you start*), load it and match the user's voice, handle and brand colour. If it is not filled, mention once that `linkedin-humanizer --mode profile` can learn their voice from a few posts, then use the generic voice rules.
 
-**Story bank.** If `../../references/story-bank.md` has `filled: yes`, take numbers, dates and named examples for the slides from there. Never invent a figure that is not in it; ask, or leave `{{your number}}` and flag it.
+**Story bank.** If the author has a filled Story Bank (see *Before you start*), take numbers, dates and named examples for the slides from there. Never invent a figure that is not in it; ask, or leave `{{your number}}` and flag it.
 
 ## Structure
 
@@ -60,7 +78,7 @@ The user uploads the PDF to LinkedIn themselves. This skill does not publish.
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` §Voice rules. Additional skill-specific rules:
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific rules:
 
 - One idea per deck. A deck with two arcs is two decks; say so.
 - No invented statistics on a slide, even as an example. Slides get screenshotted without context.

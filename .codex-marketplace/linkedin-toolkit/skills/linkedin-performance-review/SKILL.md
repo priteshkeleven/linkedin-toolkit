@@ -9,6 +9,24 @@ The only honest source of what works for an account is that account. Every rule 
 
 Adapted from Jake Schincariol's `li-audit` (linkedin-agent-skill, MIT).
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- `../../references/precedence.md`: which rule wins when two disagree.
+- The author's Voice Profile and Story Bank: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first: the lookup
+  starts in the current folder) and read the `(read)` paths it prints. Outside a
+  Claude Code plugin use `python3 <bundle root>/scripts/memory.py where`. They
+  live outside the bundle so an update cannot wipe them: `../../references/memory.md`.
+
+
 ## Input
 
 Ask for whichever the user has:
@@ -75,7 +93,7 @@ The example's figures are illustrative. In a real review every number comes from
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` §Voice rules. Additional skill-specific rules:
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific rules:
 
 - Never estimate a metric the data does not contain. Say which field is missing and what it would show.
 - Report the sample size with every claim. Under 10 posts, give observations, not conclusions.

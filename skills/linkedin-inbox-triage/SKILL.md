@@ -9,11 +9,29 @@ Most LinkedIn inboxes are mostly noise, and the cost of the noise is that the me
 
 Adapted from Jake Schincariol's `li-inbox` (linkedin-agent-skill, MIT).
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- `../../references/precedence.md`: which rule wins when two disagree.
+- The author's Voice Profile and Story Bank: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first: the lookup
+  starts in the current folder) and read the `(read)` paths it prints. Outside a
+  Claude Code plugin use `python3 <bundle root>/scripts/memory.py where`. They
+  live outside the bundle so an update cannot wipe them: `../../references/memory.md`.
+
+
 ## Input
 
 The user pastes the messages. Screenshots are fine. Do not log into the user's account or read the inbox with a browser tool.
 
-**Voice profile.** If `../../references/voice-profile.md` has `filled: yes`, load it: replies go out in the user's voice and respect anything listed under Off limits.
+**Voice profile.** If the author has a filled Voice Profile (see *Before you start*), load it: replies go out in the user's voice and respect anything listed under Off limits.
 
 ## Sort into five
 
@@ -51,7 +69,7 @@ SPAM (41): archive. 38 are the same sequence: no-specifics invite,
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` §Voice rules. Additional skill-specific rules:
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific rules:
 
 - Never promise a price, a date or availability the user has not given. Leave `{{your rate}}` or `{{your availability}}` and flag it.
 - Never reply to a SPAM sequence, even to say no.

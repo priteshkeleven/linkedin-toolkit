@@ -58,10 +58,24 @@ otherwise.
 
 ## Voice rules + reference layout
 
+- **Claude Code never loads the root `SKILL.md`**; it loads only
+  `skills/<name>/SKILL.md`. The root file describes the bundle for catalogs,
+  and nothing a skill needs may live only there. Every skill opens with a
+  `## Before you start` block that names `../../references/voice-rules.md` and
+  `../../references/operating-rules.md` (approval flow, runnable commands,
+  gotchas). `tests/test_rules_loaded.py` enforces the block and the paths;
+  `evals/plugin_evals.py` runs the skills as an installed plugin with the root
+  file removed and checks the rules still apply.
+- **Author memory:** `lib/memory.py` + `scripts/memory.py` (stdlib), rules in
+  `references/memory.md`. A skill never writes the user's files into the bundle,
+  because a plugin update replaces that folder: the filled Voice Profile (and
+  Story Bank) go to the memory folder (`./linkedin-memory/`, `memory/` in a clone,
+  `LINKEDIN_MEMORY_DIR`, `${CLAUDE_PLUGIN_DATA}/memory`). The old
+  `references/voice-profile.md` / `story-bank.md` are still read when filled.
+  Template `memory.example/`; `linkedin-memory/` and `/memory/` are gitignored.
 - Canonical voice rules live at root `references/voice-rules.md`.
   Skill-local "Hard rules" sections must only contain skill-specific
-  overrides (char ranges, threading rules, format constraints) and start
-  with: `Global voice rules: see root SKILL.md Voice rules.`
+  overrides (char ranges, threading rules, format constraints) and start with `Global voice rules: ../../references/voice-rules.md.` (path in backticks)
 - Other root-level references shared across skills:
   `references/hook-formulas.md` (20 canonical formulas),
   `references/algorithm-heuristics.md`, and
@@ -114,6 +128,18 @@ otherwise.
   `DELETE /delete-post/<postGroupId>`. Also `post-logs`, `test-connection`,
   `platform-limits` and `webhooks`. Prefer editing a scheduled post over
   delete-and-recreate.
+- **Author memory (local, no network):** `lib/memory.py` (folder lookup,
+  `rubric.md`, `rubric-pending.md`, `gold/`, `choices.md`, `profile.md`),
+  `lib/judge.py` (judge brief, verdict parsing, pass rule, `JudgeLoop` capped
+  at 3 rounds, draft-vs-final diff), `lib/grounding.py` (word-for-word quotes,
+  `[MY TAKE]`, hook-idea distinctness, pair-mode preservation, transcript
+  phrase reuse), `lib/voice_stats.py` + `scripts/voice_stats.py` and
+  `scripts/judge.py` (stdlib CLIs). Rules owned by `references/memory.md`.
+  **`rubric.md` is written only through `memory.approve(...)` with the
+  author's explicit yes**; never add a path that writes it otherwise. The
+  template is `memory.example/`; filled memory (`linkedin-memory/`, `memory/`)
+  is gitignored. `references/voice-profile.md` and `story-bank.md` stay
+  readable as before.
 - Don't suggest competitor schedulers (Buffer, Hootsuite, Later) by
   name in committed files - the bundle is positioned as the canonical
   Apify-read + Publora-write integration.
@@ -125,7 +151,7 @@ otherwise.
 - `.agents/plugins/marketplace.json` points to
   `.codex-marketplace/linkedin-toolkit`.
 - `scripts/sync_codex_marketplace.py` copies the root Codex manifest,
-  `SKILL.md`, `skills/`, `references/`, `lib/`, `scripts/`,
+  `SKILL.md`, `skills/`, `references/`, `lib/`, `memory.example/`, `scripts/`,
   `requirements.txt`, `.env.example`, and `LICENSE` into the hidden package.
 - After editing any copied file, run the sync script before testing or
   committing.

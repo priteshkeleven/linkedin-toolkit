@@ -9,6 +9,24 @@ The connection note is short. The first message decides whether there is a secon
 
 Adapted from Jake Schincariol's `li-dm` (linkedin-agent-skill, MIT).
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- `../../references/precedence.md`: which rule wins when two disagree.
+- The author's Voice Profile and Story Bank: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first: the lookup
+  starts in the current folder) and read the `(read)` paths it prints. Outside a
+  Claude Code plugin use `python3 <bundle root>/scripts/memory.py where`. They
+  live outside the bundle so an update cannot wipe them: `../../references/memory.md`.
+
+
 ## Before writing, get the specifics
 
 Ask for, in one batched question:
@@ -19,7 +37,7 @@ Ask for, in one batched question:
 
 If there is no specific reason to message this person today, say so. A message with no reason is what everyone else sends.
 
-**Voice profile.** If `../../references/voice-profile.md` has `filled: yes`, load it and match the user's voice. **Story bank.** If `../../references/story-bank.md` has `filled: yes`, the "give something first" line can come from there (a number, a lesson, a template they already have). Never invent one.
+**Voice profile.** If the author has a filled Voice Profile (see *Before you start*), load it and match the user's voice. **Story bank.** If the author has a filled Story Bank (see *Before you start*), the "give something first" line can come from there (a number, a lesson, a template they already have). Never invent one.
 
 ## The connection note
 
@@ -60,7 +78,7 @@ The connection note with its character count, the first message, and both follow
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` §Voice rules. Additional skill-specific rules:
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific rules:
 
 - Never set up or run automated connection or message sequences. Automation tools break LinkedIn's User Agreement and get accounts restricted. This skill writes; the user sends.
 - Never fabricate a mutual connection, a shared school, or having read something the user has not read.

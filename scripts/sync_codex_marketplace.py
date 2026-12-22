@@ -24,6 +24,7 @@ PATHS_TO_COPY = [
     "skills",
     "references",
     "lib",
+    "memory.example",
     "scripts",
     "assets",
     "requirements.txt",
@@ -67,14 +68,36 @@ def restore_templates(package_references: Path) -> list[str]:
     """
     restored = []
     for name in PERSONAL:
-        tracked = f".codex-marketplace/linkedin-toolkit/references/{name}"
+        # The root template as staged, not the package's own committed copy:
+        # that one never changed, so a template edit never reached the package.
+        tracked = f"references/{name}"
         # The blob is UTF-8. Decoding it with the locale (cp1252 on Windows) and
         # writing UTF-8 back turned every … and — into mojibake in the package.
-        blob = subprocess.run(["git", "show", f"HEAD:{tracked}"],
+        blob = subprocess.run(["git", "show", f":{tracked}"],
                               cwd=ROOT, capture_output=True, encoding="utf-8")
         if blob.returncode == 0:
             (package_references / name).write_text(blob.stdout, encoding="utf-8")
             restored.append(name)
+    return restored
+
+
+def restore_memory_template(package: Path) -> list[str]:
+    """memory.example/ ships blank. The working-tree copy is thrown away and
+    rebuilt from the files git knows (the index), so a rubric, a gold post or a
+    pending file someone added while filling the template in place never
+    reaches the package."""
+    shutil.rmtree(package / "memory.example", ignore_errors=True)
+    listed = subprocess.run(["git", "ls-files", "memory.example"], cwd=ROOT,
+                            capture_output=True, encoding="utf-8")
+    restored = []
+    for rel in listed.stdout.split():
+        blob = subprocess.run(["git", "show", f":{rel}"], cwd=ROOT,
+                              capture_output=True, encoding="utf-8")
+        if blob.returncode == 0:
+            target = package / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(blob.stdout, encoding="utf-8")
+            restored.append(rel)
     return restored
 
 
@@ -87,6 +110,7 @@ def main() -> None:
         copy_path(ROOT / rel, DEST / rel)
 
     restored = restore_templates(DEST / "references")
+    restored += restore_memory_template(DEST)
 
     print(f"Synced Codex marketplace package: {DEST.relative_to(ROOT)}")
     if restored:
